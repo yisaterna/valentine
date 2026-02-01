@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Niri, Be My Valentine 💖</title>
+
+  <!-- WhatsApp Preview Meta Tags -->
+  <meta property="og:title" content="Niri, Will You Be My Valentine? 💌"/>
+  <meta property="og:description" content="I made something special just for you 💕"/>
+  <meta property="og:image" content="photo_preview.jpg"/>
+  <meta property="og:url" content="https://your-link-here"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+    }
+
+    .photos {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .photos img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 3px solid #ff4d6d;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 100px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      left: 40px;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      color: black;
+      right: 40px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .love-message {
+      font-size: 18px;
+      color: #ff4d6d;
+      margin-top: 20px;
+    }
+
+    .meme {
+      margin-top: 20px;
+    }
+
+    .meme img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="hearts" id="hearts"></div>
+
+    <h1>Hey Niri Alan-Lodam 💕</h1>
+    <p>I made this just for you 😘</p>
+
+    <div class="photos">
+      <img src="photo1.jpg" alt="Niri smiling">
+      <img src="photo2.jpg" alt="Us together">
+    </div>
+
+    <p>Will you be my Valentine? 💌</p>
+
+    <div class="buttons" id="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+      <button id="noBtn" onmouseover="moveNo()">No 🙃</button>
+    </div>
+
+    <div id="response" class="hidden">
+      <div class="love-message">LET’S GOOOOOO!!! 🎉😍❤️</div>
+      <p>You just made my day, my week, my month, my year 😘</p>
+
+      <div class="meme">
+        <img src="meme.jpg" alt="Celebration meme">
+        <p>Me right now 😂💃🏽🕺🏽</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById('noBtn');
+      const container = document.querySelector('.buttons');
+      const maxX = container.clientWidth - noBtn.clientWidth;
+      const maxY = container.clientHeight - noBtn.clientHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    function yesClicked() {
+      document.getElementById('buttons').classList.add('hidden');
+      document.getElementById('response').classList.remove('hidden');
+      launchHearts();
+    }
+
+    function launchHearts() {
+      const heartsContainer = document.getElementById('hearts');
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 2 + 's';
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    }
+  </script>
+
+</body>
+</html>
